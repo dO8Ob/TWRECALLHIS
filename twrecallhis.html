@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>能選就能罷？台灣罷免史的政黨算計與公民破冰</title>
+  <meta name="google-site-verification" content="pSs_IesE26xKFnm1D2EiNi1psooRMHWS0SS5vgCbfVk" />
+  <meta name="description" content="從「密室法案交換」到「全民日常問責」的三十年權力拉鋸戰，包含 11 頁互動簡報與芝加哥格式（Chicago 17th ed.）完整學術引註。" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-paper: #f8fafc;
+      --accent-red: #991b1b;
+      --accent-amber: #b45309;
+    }
+    body {
+      font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-paper);
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .font-serif-tc {
+      font-family: 'Noto Serif TC', Georgia, serif;
+    }
+    .slide {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+    .slide.active {
+      display: flex;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .cite-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.05rem 0.4rem;
+      margin: 0 0.15rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #991b1b;
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      border-radius: 9999px;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: all 0.15s ease;
+    }
+    .cite-badge:hover {
+      background: #991b1b;
+      color: #ffffff;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .slide {
+        display: flex !important;
+        page-break-after: always;
+        min-height: 95vh;
+        box-shadow: none !important;
+        border: 1px solid #e2e8f0;
+        margin-bottom: 16px;
+      }
+      #slide-viewport {
+        padding: 0 !important;
+        height: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Progress & Header -->
+  <header class="no-print sticky top-0 z-30 bg-[#0f172a] text-white border-b border-slate-700/80 shadow-md">
+    <div class="w-full h-1 bg-slate-800">
+      <div id="progress-bar" class="h-full bg-amber-500 transition-all duration-300" style="width: 9.09%;"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="menu-btn" class="p-2 rounded-lg hover:bg-slate-800 transition-colors" title="開啟目錄">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <span class="font-serif-tc font-bold text-sm sm:text-base truncate tracking-wide">
+          能選就能罷？台灣罷免史的政黨算計與公民破冰
+        </span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="page-indicator" class="text-xs sm:text-sm font-mono text-amber-300 bg-slate-800 px-2.5 py-1 rounded">
+          01 / 11
+        </span>
+        <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded-lg transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+          </svg>
+          列印 / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sidebar Drawer -->
+  <div id="drawer-backdrop" class="no-print fixed inset-0 bg-black/50 z-40 hidden"></div>
+  <aside id="drawer" class="no-print fixed top-0 left-0 h-full w-80 max-w-[85vw] bg-[#0f172a] text-slate-100 z-50 transform -translate-x-full transition-transform duration-300 shadow-2xl flex flex-col">
+    <div class="p-4 border-b border-slate-700 flex items-center justify-between">
+      <h2 class="font-serif-tc font-bold text-lg text-amber-400">簡報目錄</h2>
+      <button id="close-drawer" class="p-1.5 rounded hover:bg-slate-800">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <nav id="toc-list" class="flex-1 overflow-y-auto p-3 space-y-1 text-sm"></nav>
+    <div class="p-3 border-t border-slate-700 text-xs text-slate-400 text-center">
+      支援鍵盤 ← / → 或空白鍵切換頁面
+    </div>
+  </aside>
+
+  <!-- Main Viewport -->
+  <main id="slide-viewport" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col justify-center">
+
+    <!-- Slide 1: Cover -->
+    <section class="slide active flex-col justify-between bg-[#0f172a] text-white rounded-2xl shadow-2xl p-8 sm:p-14 min-h-[70vh] relative overflow-hidden" data-title="01 封面頁">
+      <div class="absolute -right-24 -top-24 w-96 h-96 bg-red-900/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-24 -bottom-24 w-80 h-80 bg-amber-600/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="relative z-10">
+        <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-amber-400 border border-amber-400/40 px-3 py-1 rounded-full mb-6">
+          學術實證與嚴謹引註版
+        </span>
+        <h1 class="font-serif-tc text-3xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight mb-5">
+          能選就能罷？<br />
+          <span class="text-amber-400">台灣罷免史</span>的政黨算計<br />
+          與公民破冰
+        </h1>
+        <p class="text-lg sm:text-2xl text-slate-300 font-medium max-w-3xl leading-relaxed">
+          從「密室法案交換」到「全民日常問責」的三十年權力拉鋸戰
+        </p>
+      </div>
+      <div class="relative z-10 mt-10 pt-6 border-t border-slate-700/80">
+        <blockquote class="border-l-4 border-red-700 pl-5 py-1">
+          <p class="font-serif-tc text-base sm:text-xl text-slate-200 leading-relaxed italic">
+            「投錯人了怎麼辦？政治婚姻可以『分手』嗎？」——憲法賦予了人民「分手權」，但朝野政黨卻花了三十年在門鎖上動手腳。
+          </p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide flex-col bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-12 min-h-[70vh]" data-title="02 核心命題：憲法基本權">
+      <div class="border-b-2 border-slate-900 pb-4 mb-8">
+        <span class="text-xs font-bold tracking-widest text-red-800 uppercase">Slide 02 · Core Thesis</span>
+        <h2 class="font-serif-tc text-2xl sm:text-4xl font-bold text-slate-900 mt-1">
+          核心命題——憲法裡的「基本權」如何被政黨算計？
+        </h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 flex-1 items-stretch">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-lg bg-[#0f172a] text-amber-400 flex items-center justify-center font-bold text-lg mb-4">01</div>
+            <h3 class="font-serif-tc text-xl font-bold text-slate-900 mb-3">「能選就能罷」的民主真諦</h3>
+            <p class="text-slate-700 leading-relaxed text-base sm:text-lg">
+              選舉是<strong>定期授權</strong>，罷免是<strong>即時止損</strong>；沒有罷免權的代議政治，容易淪為「選上就穩坐四年」的權力傲慢。
+            </p>
+          </div>
+        </div>
+        <div class="bg-red-50/60 border border-red-200 rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-lg bg-red-800 text-white flex items-center justify-center font-bold text-lg mb-4">02</div>
+            <h3 class="font-serif-tc text-xl font-bold text-red-950 mb-3">台灣罷免史的結構真相</h3>
+            <p class="text-slate-800 leading-relaxed text-base sm:text-lg">
+              罷免門檻的高低，從來不只是憲政法理之爭，而是執政黨、在野多數黨與新興小黨之間「<strong>權力保衛與立法交換</strong>」的現實產物
+              <button class="cite-badge" data-note="1">註 1</button>。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide flex-col bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-12 min-h-[70vh]" data-title="03 事件一（1994）：反核四與健保交換">
+      <div class="border-b-2 border-slate-900 pb-4 mb-6">
+        <span class="text-xs font-bold tracking-widest text-red-800 uppercase">Slide 03 · Event 1 (1994)</span>
+        <h2 class="font-serif-tc text-2xl sm:text-4xl font-bold text-slate-900 mt-1">
+          事件一（1994）——反核四罷免潮與「健保法案的政治交換」
+        </h2>
+      </div>
+      <div class="space-y-5 flex-1">
+        <div class="p-5 rounded-xl bg-slate-50 border-l-4 border-[#0f172a]">
+          <h3 class="font-bold text-lg text-slate-900 mb-1.5">導火線</h3>
+          <p class="text-slate-700 leading-relaxed">
+            1992 年行政院函請立法院解凍核四預算，引發民間強烈反彈；1994 年 7 月立法院強行通過 8 年 <strong>1,125 億元</strong>核四預算，反核團體隨即發起罷免台北縣四名擁核國民黨立委（韓國瑜、洪秀柱、林志嘉、詹裕仁）
+            <button class="cite-badge" data-note="1">註 1</button>。
+          </p>
+        </div>
+        <div class="p-5 rounded-xl bg-amber-50/70 border-l-4 border-amber-600">
+          <h3 class="font-bold text-lg text-amber-950 mb-1.5">密室政治交換</h3>
+          <p class="text-slate-800 leading-relaxed">
+            當時國民黨急欲提高罷免門檻以保住自家席次，而朝野正針對《全民健康保險法》進行角力；在政黨協商的利益交換下，為了換取《全民健保法》順利三讀過關，朝野默許了《選罷法》修惡，人民的基本罷免權成為推動民生法案的政治祭品
+            <button class="cite-badge" data-note="1">註 1</button>
+            <button class="cite-badge" data-note="2">註 2</button>。
+          </p>
+        </div>
+        <div class="p-5 rounded-xl bg-red-50/70 border-l-4 border-red-800">
+          <h3 class="font-bold text-lg text-red-950 mb-1.5">制度惡果：22 年「鳥籠罷免」</h3>
+          <p class="text-slate-800 leading-relaxed">
+            修法將門檻拉高為「<strong>雙二一制</strong>」（投票率須過 50%、同意票須過 50%），並規定「<strong>不得進行任何罷免宣傳</strong>」，導致四案全數失敗，開啟長達 22 年的「鳥籠罷免」時代
+            <button class="cite-badge" data-note="1">註 1</button>
+            <button class="cite-badge" data-note="3">註 3</button>。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide flex-col bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-12 min-h-[70vh]" data-title="04 事件二（2014–2015）：割闌尾計畫">
+      <div class="border-b-2 border-slate-900 pb-4 mb-6">
+        <span class="text-xs font-bold tracking-widest text-red-800 uppercase">Slide 04 · Event 2 (2014–2015)</span>
+        <h2 class="font-serif-tc text-2xl sm:text-4xl font-bold text-slate-900 mt-1">
+          事件二（2014–2015）——衝撞被架空的罷免權與「不得宣傳」禁令
+        </h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5 flex-1">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+          <div class="text-sm font-bold text-slate-500 uppercase mb-2">導火線</div>
+          <p class="text-slate-800 leading-relaxed">
+            2014 年太陽花學運後，公民團體發起「<strong>割闌尾計畫</strong>」，鎖定蔡正元、林鴻池、吳育昇等立委行使罷免權，試圖打破代議士「選上即無敵」的保護傘
+            <button class="cite-badge" data-note="1">註 1</button>。
+          </p>
+        </div>
+        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-6">
+          <div class="text-sm font-bold text-amber-800 uppercase mb-2">荒謬禁令</div>
+          <p class="text-slate-800 leading-relaxed">
+            當時《選罷法》嚴格禁止任何罷免宣傳行為，連公開呼籲投票都可能受罰；志工被迫只能「<strong>戴口罩、舉白牌、不發一語</strong>」默站街頭，以極度克制的方式衝撞被架空的憲法權利
+            <button class="cite-badge" data-note="1">註 1</button>
+            <button class="cite-badge" data-note="4">註 4</button>。
+          </p>
+        </div>
+        <div class="bg-[#0f172a] text-white rounded-xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-sm font-bold text-amber-400 uppercase mb-2">蔡正元案結果 (2015/02/14)</div>
+            <div class="grid grid-cols-2 gap-3 my-4">
+              <div class="bg-slate-800 p-3 rounded-lg">
+                <div class="text-xs text-slate-400">同意票</div>
+                <div class="text-xl font-black text-amber-400">76,737</div>
+              </div>
+              <div class="bg-slate-800 p-3 rounded-lg">
+                <div class="text-xs text-slate-400">不同意票</div>
+                <div class="text-xl font-black text-slate-200">2,196</div>
+              </div>
+            </div>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            因禁止宣傳導致總投票率僅 <strong>24.98%</strong>，未達 50% 門檻而失敗，卻成功引爆要求全面修法的社會輿論
+            <button class="cite-badge" data-note="4">註 4</button>。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide flex-col bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-12 min-h-[70vh]" data-title="05 事件三（2016–2017）：修法與政治救援">
+      <div class="border-b-2 border-slate-900 pb-4 mb-6">
+        <span class="text-xs font-bold tracking-widest text-red-800 uppercase">Slide 05 · Event 3 (2016–2017)</span>
+        <h2 class="font-serif-tc text-2xl sm:text-4xl font-bold text-slate-900 mt-1">
+          事件三（2016–2017）——小黨「無門檻主張」與民進黨的政治救援
+        </h2>
+      </div>
+      <div class="space-y-5 flex-1">
+        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+          <h3 class="font-bold text-lg text-slate-900 mb-1.5">三方修法角力（2016 年 11 月三讀）</h3>
+          <p class="text-slate-700 leading-relaxed">
+            新興小黨時代力量主張徹底落實簡單多數決的「<strong>無門檻罷免</strong>」，國民黨則反對下修；最終由民進黨主導通過折衷方案，刪除禁止宣傳規定，並將門檻下修為「<strong>同意票多於不同意票，且達原選舉區選舉人總數四分之一（25%）</strong>」
+            <button class="cite-badge" data-note="3">註 3</button>
+            <button class="cite-badge" data-note="5">註 5</button>。
+          </p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="p-5 rounded-xl bg-red-50 border border-red-200">
+            <h3 class="font-bold text-lg text-red-950 mb-2">歷史的極度反諷（2017/12/16 黃國昌罷免案）</h3>
+            <div class="flex flex-wrap gap-3 mb-3">
+              <span class="bg-white border border-red-200 px-3 py-1.5 rounded-lg text-sm font-bold text-red-900">同意票：48,693</span>
+              <span class="bg-white border border-slate-200 px-3 py-1.5 rounded-lg text-sm font-bold text-slate-700">不同意票：21,748</span>
+              <span class="bg-red-900 text-white px-3 py-1.5 rounded-lg text-sm font-bold">25% 門檻：63,888</span>
+            </div>
+            <p class="text-slate-800 text-sm leading-relaxed">
+              安定力量發起罷免時代力量黨主席黃國昌；同意票大幅領先不同意票，但未跨越 25% 門檻而未通過
+              <button class="cite-badge" data-note="6">註 6</button>。
+            </p>
+          </div>
+          <div class="p-5 rounded-xl bg-[#0f172a] text-white flex flex-col justify-center">
+            <h3 class="font-bold text-lg text-amber-400 mb-2">政治現實</h3>
+            <p class="text-slate-200 leading-relaxed">
+              若當初立法院採納了時代力量自己主張的「無門檻（簡單多數決）」，黃國昌在 2017 年便已遭罷免；反而是<strong>民進黨堅持設下的 25% 門檻</strong>，在關鍵時刻客觀上保住了這位小黨領袖的立委席次
+              <button class="cite-badge" data-note="3">註 3</button>
+              <button class="cite-badge" data-note="6">註 6</button>。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide flex-col bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-12 min-h-[70vh]" data-title="06 事件四（2020–2021）：25% 門檻實戰">
+      <div class="border-b-2 border-slate-900 pb-4 mb-6">
+        <span class="text-xs font-bold tracking-widest text-red-800 uppercase">Slide 06 · Event 4 (2020–2021)</span>
+        <h2 class="font-serif-tc text-2xl sm:text-4xl font-bold text-slate-900 mt-1">
+          事件四（2020–2021）——25% 門檻實戰與雙向武器化
+        </h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mb-6">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+          <div class="text-xs font-bold text-amber-700 uppercase mb-1">2020 年 6 月 6 日</div>
+          <h3 class="font-serif-tc text-xl font-bold text-slate-900 mb-3">罷免高雄市長韓國瑜</h3>
+          <div class="text-3xl font-black text-red-800 mb-1">939,090 <span class="text-sm font-medium text-slate-600">同意票</span></div>
+          <div class="text-sm font-bold text-slate-600 mb-3">投票率：42.14%</div>
+          <p class="text-slate-700 text-sm leading-relaxed">
+            民間團體發起罷韓行動，在解除宣傳禁令與社群動員下遠超 25% 門檻，成為台灣地方自治史上首位遭罷免的直轄市長
+            <button class="cite-badge" data-note="7">註 7</button>。
+          </p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+          <div class="text-xs font-bold text-amber-700 uppercase mb-1">2021 年 10 月 23 日</div>
+          <h3 class="font-serif-tc text-xl font-bold text-slate-900 mb-3">罷免立委陳柏惟</h3>
+          <div class="text-3xl font-black text-[#0f172a] mb-1">77,899 <span class="text-sm font-medium text-slate-600">同意票</span></div>
+          <div class="text-sm font-bold text-slate-600 mb-3">不同意票：73,433 票</div>
+          <p class="text-slate-700 text-sm leading-relaxed">
+            在野陣營與地方派系整合反制，跨越 25% 門檻且高於不同意票，陳柏惟成為首位遭罷免的立法委員
+            <button class="cite-badge" data-note="8">註 8</button>。
+          </p>
+        </div>
+      </div>
+      <div class="p-5 rounded-xl bg-amber-50 border-l-4 border-amber-600 mt-auto">
+        <strong class="text-amber-950">結構轉變：</strong>
+        <span class="text-slate-800">
+          罷免不再只是公民對抗執政者的單向工具，而是正式成為朝野雙方在定期選舉之外進行席次攻防的常態性武器
+          <button class="cite-badge" data-note="7">註 7</button>
+          <button class="cite-badge" data-note="8">註 8</button>。
+        </span>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide flex-col bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-12 min-h-[70vh]" data-title="07 事件五（2024–2025）：修法與死亡連署">
+      <div class="border-b-2 border-slate-900 pb-4 mb-6">
+        <span class="text-xs font-bold tracking-widest text-red-800 uppercase">Slide 07 · Event 5 (2024–2025)</span>
+        <h2 class="font-serif-tc text-2xl sm:text-4xl font-bold text-slate-900 mt-1">
+          事件五（2024–2025）——大罷免潮、修法加嚴與「死亡連署造假弊案」
+        </h2>
+      </div>
+      <div class="space-y-4 flex-1">
+        <div class="p-5 rounded-xl bg-slate-50 border-l-4 border-[#0f172a]">
+          <h3 class="font-bold text-lg text-slate-900 mb-1.5">修法加嚴連署防線（2024/12/20）</h3>
+          <p class="text-slate-700 leading-relaxed">
+            面對青鳥行動延伸出的全台大罷免潮，國民黨與民眾黨在立法院聯手三讀通過《選罷法》修正案，增訂罷免案提議人及連署人名冊均須附<strong>國民身分證正、反面影本</strong>，並加重偽造連署刑責
+            <button class="cite-badge" data-note="9">註 9</button>。
+          </p>
+        </div>
+        <div class="p-5 rounded-xl bg-red-50/80 border-l-4 border-red-800">
+          <h3 class="font-bold text-lg text-red-950 mb-1.5">反制罷免爆出大規模「死亡連署」造假弊案（2025 上半年）</h3>
+          <p class="text-slate-800 leading-relaxed">
+            國民黨發動針對多位民進黨立委與議員的「以罷制罷」反制行動，卻因缺乏真實街頭動能，在基隆、台北、新北、宜蘭、台中、台南等多地爆發系統性「<strong>提議前已死亡（死亡連署）</strong>」及抄寫黨員名冊、盜用戶政個資偽造連署書的司法弊案，多名地方黨部主委、幹部及前基隆市府民政處長遭檢方依《刑法》偽造文書及《個人資料保護法》羈押或起訴
+            <button class="cite-badge" data-note="10">註 10</button>。
+          </p>
+        </div>
+        <div class="p-5 rounded-xl bg-[#0f172a] text-white">
+          <strong class="text-amber-400">歷史反諷：</strong>
+          <span class="text-slate-200">
+            在立法院以「防弊」為名強推連署附身分證影本的政黨，卻在實際操作中成為最大規模死人連署與個資造假弊案的涉案主體
+            <button class="cite-badge" data-note="9">註 9</button>
+            <button class="cite-badge" data-note="10">註 10</button>。
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide flex-col bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-12 min-h-[70vh]" data-title="08 深度剖析：為何害怕罷免常態化">
+      <div class="border-b-2 border-slate-900 pb-4 mb-6">
+        <span class="text-xs font-bold tracking-widest text-red-800 uppercase">Slide 08 · Deep Analysis</span>
+        <h2 class="font-serif-tc text-2xl sm:text-4xl font-bold text-slate-900 mt-1">
+          深度剖析——為什麼國民黨特別害怕選民「習慣」罷免？
+        </h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5 flex-1">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 flex flex-col">
+          <span class="text-2xl font-black text-red-800 mb-2">01</span>
+          <h3 class="font-serif-tc font-bold text-lg text-slate-900 mb-3">「組織陸戰」與「名冊動員」失靈</h3>
+          <p class="text-slate-700 text-sm leading-relaxed">
+            傳統選舉依賴地方派系與里長系統的「陸戰動員」，但在高度依賴網路社群與街頭自主簽署的「公民空戰」中，傳統樁腳不願在去留公投中得罪鄰里，導致部分地方黨部陷入依賴內部名冊抄寫造假的結構性窘境
+            <button class="cite-badge" data-note="10">註 10</button>。
+          </p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 flex flex-col">
+          <span class="text-2xl font-black text-amber-700 mb-2">02</span>
+          <h3 class="font-serif-tc font-bold text-lg text-slate-900 mb-3">都會區「五五波」選區脆弱性</h3>
+          <p class="text-slate-700 text-sm leading-relaxed">
+            在第三勢力分票的都會選區，候選人可能以 <strong>40% 至 45%</strong> 得票率當選，但對手只要凝聚不滿情緒便較容易跨越 <strong>25%</strong> 罷免門檻
+            <button class="cite-badge" data-note="3">註 3</button>
+            <button class="cite-badge" data-note="8">註 8</button>。
+          </p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 flex flex-col">
+          <span class="text-2xl font-black text-[#0f172a] mb-2">03</span>
+          <h3 class="font-serif-tc font-bold text-lg text-slate-900 mb-3">「冷處理」失效，被迫長期消耗戰</h3>
+          <p class="text-slate-700 text-sm leading-relaxed">
+            過去「雙二一制」只要呼籲支持者不投票即可過關；25% 門檻迫使被罷免方必須傾全黨之力進行「熱戰催票」，耗費巨額政治資源並喪失國會議程主導權
+            <button class="cite-badge" data-note="3">註 3</button>
+            <button class="cite-badge" data-note="7">註 7</button>。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide flex-col bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-10 min-h-[70vh]" data-title="09 三十年權力博弈總覽表">
+      <div class="border-b-2 border-slate-900 pb-4 mb-5">
+        <span class="text-xs font-bold tracking-widest text-red-800 uppercase">Slide 09 · Timeline Matrix</span>
+        <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+          台灣罷免史三十年權力博弈總覽
+        </h2>
+      </div>
+      <div class="overflow-x-auto flex-1">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-[#0f172a] text-white">
+              <th class="p-3 rounded-tl-lg whitespace-nowrap">時期</th>
+              <th class="p-3">關鍵事件與運動</th>
+              <th class="p-3">政黨博弈與立法／司法內幕</th>
+              <th class="p-3">制度門檻變化</th>
+              <th class="p-3 rounded-tr-lg">歷史結果與啟示</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-bold text-red-900 whitespace-nowrap">1994</td>
+              <td class="p-3 font-medium">反核四罷免北縣四立委</td>
+              <td class="p-3 text-slate-700">朝野為換取《全民健保法》過關，默許國民黨修惡《選罷法》</td>
+              <td class="p-3 text-slate-700">改為雙二一制（50%投票率）＋不得宣傳</td>
+              <td class="p-3 text-slate-700">四案全敗，基本權成法案交換祭品 <button class="cite-badge" data-note="1">註 1</button><button class="cite-badge" data-note="2">註 2</button></td>
+            </tr>
+            <tr class="bg-slate-50/60 hover:bg-slate-100/70">
+              <td class="p-3 font-bold text-red-900 whitespace-nowrap">2014–2015</td>
+              <td class="p-3 font-medium">太陽花學運「割闌尾計畫」</td>
+              <td class="p-3 text-slate-700">志工戴口罩舉白牌默站，衝撞荒謬的「不得宣傳」禁令</td>
+              <td class="p-3 text-slate-700">受限於舊制雙二一與禁宣傳</td>
+              <td class="p-3 text-slate-700">蔡正元案投票率 24.98% 飲恨，引爆修法潮 <button class="cite-badge" data-note="1">註 1</button><button class="cite-badge" data-note="4">註 4</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-bold text-red-900 whitespace-nowrap">2016–2017</td>
+              <td class="p-3 font-medium">民進黨主導《選罷法》修法</td>
+              <td class="p-3 text-slate-700">小黨（時力）主張無門檻；民進黨堅持設 25% 門檻折衷</td>
+              <td class="p-3 text-slate-700">解除禁宣傳，改為同意票達 25% 且多於不同意</td>
+              <td class="p-3 text-slate-700">2017 黃國昌罷免案同意票較多但未達 25%，反被民進黨設的門檻所救 <button class="cite-badge" data-note="3">註 3</button><button class="cite-badge" data-note="6">註 6</button></td>
+            </tr>
+            <tr class="bg-slate-50/60 hover:bg-slate-100/70">
+              <td class="p-3 font-bold text-red-900 whitespace-nowrap">2020–2021</td>
+              <td class="p-3 font-medium">罷韓案、罷免陳柏惟案</td>
+              <td class="p-3 text-slate-700">公民社群動員與政黨組織反制全面實戰化</td>
+              <td class="p-3 text-slate-700">25% 門檻＋公開宣傳</td>
+              <td class="p-3 text-slate-700">韓國瑜、陳柏惟先後遭罷免，罷免成常態武器 <button class="cite-badge" data-note="7">註 7</button><button class="cite-badge" data-note="8">註 8</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-bold text-red-900 whitespace-nowrap">2024–2025</td>
+              <td class="p-3 font-medium">青鳥行動與全台大罷免潮</td>
+              <td class="p-3 text-slate-700">藍白修法加嚴連署；國民黨反制罷免爆出大規模死人連署與盜個資造假弊案，多名黨部主委遭起訴</td>
+              <td class="p-3 text-slate-700">25% 門檻 → 加嚴連署附身分證影本</td>
+              <td class="p-3 text-slate-700">揭露傳統政黨缺乏真實草根動能的制度危機 <button class="cite-badge" data-note="9">註 9</button><button class="cite-badge" data-note="10">註 10</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide flex-col justify-between bg-[#0f172a] text-white rounded-2xl shadow-2xl p-8 sm:p-14 min-h-[70vh]" data-title="10 結論：走向公民日常問責">
+      <div>
+        <span class="text-xs font-bold tracking-widest text-amber-400 uppercase">Slide 10 · Conclusion</span>
+        <h2 class="font-serif-tc text-2xl sm:text-4xl font-bold mt-2 mb-8">
+          結論——從「密室交易與名冊造假」走向「公民日常問責」
+        </h2>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-6 sm:p-8 mb-6">
+          <h3 class="text-amber-400 font-bold text-lg mb-3">一針見血的歷史對比</h3>
+          <p class="text-slate-200 leading-relaxed text-base sm:text-lg">
+            公民團體是一張一張在街頭向選民彎腰拜託簽出來的真實連署；而依賴舊式組織動員的政黨，在失去民意基礎後卻爆出抄寫死人名單與盜用個資的弊案，這正是其畏懼直接民權常態化的根本原因
+            <button class="cite-badge" data-note="10">註 10</button>。
+          </p>
+        </div>
+      </div>
+      <blockquote class="border-l-4 border-amber-500 pl-6 py-2">
+        <p class="font-serif-tc text-lg sm:text-2xl text-white leading-relaxed">
+          「能選就能罷」不僅是憲法賦予人民的退場機制，更是檢驗政黨究竟是「紮根於真實民意」還是「依賴組織特權」的民主試金石
+          <button class="cite-badge" data-note="1">註 1</button>
+          <button class="cite-badge" data-note="3">註 3</button>。
+        </p>
+      </blockquote>
+    </section>
+
+    <!-- Slide 11 -->
+    <section class="slide flex-col bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-10 min-h-[70vh]" data-title="11 參考文獻">
+      <div class="border-b-2 border-slate-900 pb-4 mb-5">
+        <span class="text-xs font-bold tracking-widest text-red-800 uppercase">Slide 11 · References</span>
+        <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+          參考文獻
+        </h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 text-xs sm:text-sm leading-relaxed overflow-y-auto max-h-[60vh] pr-2">
+        <div>
+          <h3 class="font-bold text-base text-[#0f172a] border-b border-slate-300 pb-1.5 mb-3">一、註腳對應來源（Notes）</h3>
+          <ol id="notes-list" class="list-decimal list-inside space-y-2.5 text-slate-700 break-words"></ol>
+        </div>
+        <div>
+          <h3 class="font-bold text-base text-[#0f172a] border-b border-slate-300 pb-1.5 mb-3">二、參考書目（Bibliography）</h3>
+          <ul id="bib-list" class="space-y-2.5 text-slate-700 pl-4 -indent-4 break-words"></ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <footer class="no-print sticky bottom-0 bg-white/95 backdrop-blur border-t border-slate-200 py-3 px-4">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+      <button id="prev-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium text-sm disabled:opacity-40 transition-colors">
+        ← 上一頁
+      </button>
+      <div class="hidden sm:flex items-center gap-1.5" id="dot-nav"></div>
+      <button id="next-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-white font-medium text-sm disabled:opacity-40 transition-colors">
+        下一頁 →
+      </button>
+    </div>
+  </footer>
+
+  <!-- Citation Modal -->
+  <div id="cite-modal" class="no-print fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 border border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <h3 id="cite-modal-title" class="font-serif-tc font-bold text-lg text-red-900">芝加哥註腳來源</h3>
+        <button id="close-cite-modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+      </div>
+      <p id="cite-modal-body" class="text-sm sm:text-base text-slate-800 leading-relaxed break-words"></p>
+      <div class="mt-5 text-right">
+        <button id="ok-cite-modal" class="px-4 py-2 bg-[#0f172a] text-white text-sm font-medium rounded-lg hover:bg-slate-800">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const notesData = {
+      1: '公民監督國會聯盟，〈【國會評論】割闌尾是怎麼「失敗」的？回顧94年選罷法修法史〉，《公民監督國會聯盟官網》，2015年2月25日，<a href="https://ccw.org.tw/news/94" target="_blank" class="text-red-800 underline">https://ccw.org.tw/news/94</a>。',
+      2: '王永慈，〈社會保險作為一種風險治理的政治技藝：以台灣的健保為例〉，《台灣社會學刊》專題研討論文（高雄：國立中山大學社會學系，2020），<a href="https://twsouthernsoc.nsysu.edu.tw/wp-content/uploads/2020/02/unnamed-file-80.pdf" target="_blank" class="text-red-800 underline">https://twsouthernsoc.nsysu.edu.tw/wp-content/uploads/2020/02/unnamed-file-80.pdf</a>。',
+      3: '公共電視新聞，〈選罷法修正三讀 罷免可宣傳、門檻下修〉，《公視新聞網 PNN》，2016年11月29日，<a href="https://news.pts.org.tw/article/342238" target="_blank" class="text-red-800 underline">https://news.pts.org.tw/article/342238</a>。',
+      4: '中央選舉委員會，〈第8屆立法委員蔡正元罷免案投票結果〉，《中央選舉委員會公告》，2015年2月14日，<a href="https://web.cec.gov.tw/central/article/44501" target="_blank" class="text-red-800 underline">https://web.cec.gov.tw/central/article/44501</a>。',
+      5: '立法院，《立法院公報》第105卷第89期（《公職人員選舉罷免法》部分條文修正案三讀紀錄，2016年11月29日）。',
+      6: '中央通訊社，〈黃國昌罷免案16日投票 門檻6萬3888票〉，《中央社 CNA》，2017年12月10日，<a href="https://www.cna.com.tw/news/aipl/201712100105.aspx" target="_blank" class="text-red-800 underline">https://www.cna.com.tw/news/aipl/201712100105.aspx</a>；維基百科編者，〈黃國昌罷免案〉，2017年12月16日投票結果統計。',
+      7: '王承中，〈罷韓開票結果同意票93萬9090 投票率42%〉，《中央社 CNA》，2020年6月6日，<a href="https://www.cna.com.tw/news/firstnews/202006065007.aspx" target="_blank" class="text-red-800 underline">https://www.cna.com.tw/news/firstnews/202006065007.aspx</a>。',
+      8: '中央選舉委員會，〈第10屆立法委員（臺中市第2選舉區）陳柏惟罷免案投票結果〉，《中央選舉委員會公告》，2021年10月23日，<a href="https://web.cec.gov.tw/central/article/45772" target="_blank" class="text-red-800 underline">https://web.cec.gov.tw/central/article/45772</a>。',
+      9: '蘇志宗編，〈選罷法修法衝突中三讀 罷免連署應附身分證正反影本〉，《中央社 CNA》，2024年12月20日，<a href="https://www.cna.com.tw/news/aipl/202412205005.aspx" target="_blank" class="text-red-800 underline">https://www.cna.com.tw/news/aipl/202412205005.aspx</a>；內政部，〈立法院修正選罷法罷免連署須檢附身分證影本未達社會共識〉，《內政部新聞稿》，2024年12月20日，<a href="https://www.moi.gov.tw/News_Content.aspx?n=2&s=324170" target="_blank" class="text-red-800 underline">https://www.moi.gov.tw/News_Content.aspx?n=2&s=324170</a>。',
+      10: '關鍵評論網編輯部，〈（更新）【圖表】2025大罷免41案死亡連署、偽造文書偵辦中〉，《The News Lens 關鍵評論網》，2025年5月8日，<a href="https://www.thenewslens.com/feature/2025recall/252336" target="_blank" class="text-red-800 underline">https://www.thenewslens.com/feature/2025recall/252336</a>。'
+    };
+
+    const bibData = [
+      '中央通訊社。〈罷韓開票結果同意票93萬9090 投票率42%〉。《中央社 CNA》，2020年6月6日。<a href="https://www.cna.com.tw/news/firstnews/202006065007.aspx" target="_blank" class="text-red-800 underline">https://www.cna.com.tw/news/firstnews/202006065007.aspx</a>。',
+      '中央通訊社。〈黃國昌罷免案16日投票 門檻6萬3888票〉。《中央社 CNA》，2017年12月10日。<a href="https://www.cna.com.tw/news/aipl/201712100105.aspx" target="_blank" class="text-red-800 underline">https://www.cna.com.tw/news/aipl/201712100105.aspx</a>。',
+      '中央通訊社。〈選罷法修法衝突中三讀 罷免連署應附身分證正反影本〉。《中央社 CNA》，2024年12月20日。<a href="https://www.cna.com.tw/news/aipl/202412205005.aspx" target="_blank" class="text-red-800 underline">https://www.cna.com.tw/news/aipl/202412205005.aspx</a>。',
+      '中央選舉委員會。〈第8屆立法委員蔡正元罷免案投票結果〉。《中央選舉委員會公告》，2015年2月14日。<a href="https://web.cec.gov.tw/central/article/44501" target="_blank" class="text-red-800 underline">https://web.cec.gov.tw/central/article/44501</a>。',
+      '中央選舉委員會。〈第10屆立法委員（臺中市第2選舉區）陳柏惟罷免案投票結果〉。《中央選舉委員會公告》，2021年10月23日。<a href="https://web.cec.gov.tw/central/article/45772" target="_blank" class="text-red-800 underline">https://web.cec.gov.tw/central/article/45772</a>。',
+      '公民監督國會聯盟。〈【國會評論】割闌尾是怎麼「失敗」的？回顧94年選罷法修法史〉。《公民監督國會聯盟官網》，2015年2月25日。<a href="https://ccw.org.tw/news/94" target="_blank" class="text-red-800 underline">https://ccw.org.tw/news/94</a>。',
+      '公共電視新聞。〈選罷法修正三讀 罷免可宣傳、門檻下修〉。《公視新聞網 PNN》，2016年11月29日。<a href="https://news.pts.org.tw/article/342238" target="_blank" class="text-red-800 underline">https://news.pts.org.tw/article/342238</a>。',
+      '內政部。〈立法院修正選罷法罷免連署須檢附身分證影本未達社會共識〉。《內政部新聞稿》，2024年12月20日。<a href="https://www.moi.gov.tw/News_Content.aspx?n=2&s=324170" target="_blank" class="text-red-800 underline">https://www.moi.gov.tw/News_Content.aspx?n=2&s=324170</a>。',
+      '王永慈。〈社會保險作為一種風險治理的政治技藝：以台灣的健保為例〉。高雄：國立中山大學社會學系，2020。<a href="https://twsouthernsoc.nsysu.edu.tw/wp-content/uploads/2020/02/unnamed-file-80.pdf" target="_blank" class="text-red-800 underline">https://twsouthernsoc.nsysu.edu.tw/wp-content/uploads/2020/02/unnamed-file-80.pdf</a>。',
+      '立法院。《立法院公報》第105卷第89期。台北：立法院，2016年11月29日。',
+      '關鍵評論網編輯部。〈（更新）【圖表】2025大罷免41案死亡連署、偽造文書偵辦中〉。《The News Lens 關鍵評論網》，2025年5月8日。<a href="https://www.thenewslens.com/feature/2025recall/252336" target="_blank" class="text-red-800 underline">https://www.thenewslens.com/feature/2025recall/252336</a>。'
+    ];
+
+    const notesList = document.getElementById('notes-list');
+    Object.keys(notesData).forEach(k => {
+      const li = document.createElement('li');
+      li.innerHTML = notesData[k];
+      notesList.appendChild(li);
+    });
+    const bibList = document.getElementById('bib-list');
+    bibData.forEach(item => {
+      const li = document.createElement('li');
+      li.innerHTML = item;
+      bibList.appendChild(li);
+    });
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let current = 0;
+
+    const progressBar = document.getElementById('progress-bar');
+    const pageIndicator = document.getElementById('page-indicator');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const dotNav = document.getElementById('dot-nav');
+    const tocList = document.getElementById('toc-list');
+
+    slides.forEach((s, idx) => {
+      const dot = document.createElement('button');
+      dot.className = 'w-2.5 h-2.5 rounded-full transition-all';
+      dot.title = s.dataset.title || `Slide ${idx + 1}`;
+      dot.onclick = () => goTo(idx);
+      dotNav.appendChild(dot);
+
+      const item = document.createElement('button');
+      item.className = 'w-full text-left px-3 py-2 rounded-lg transition-colors text-slate-300 hover:bg-slate-800 hover:text-white';
+      item.textContent = s.dataset.title || `Slide ${idx + 1}`;
+      item.onclick = () => { goTo(idx); closeDrawer(); };
+      tocList.appendChild(item);
+    });
+
+    function goTo(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[current].classList.remove('active');
+      current = index;
+      slides[current].classList.add('active');
+      const pct = ((current + 1) / slides.length) * 100;
+      progressBar.style.width = `${pct}%`;
+      pageIndicator.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+      Array.from(dotNav.children).forEach((d, i) => {
+        d.className = i === current
+          ? 'w-6 h-2.5 rounded-full bg-red-800 transition-all'
+          : 'w-2.5 h-2.5 rounded-full bg-slate-300 hover:bg-slate-400 transition-all';
+      });
+      Array.from(tocList.children).forEach((t, i) => {
+        t.className = i === current
+          ? 'w-full text-left px-3 py-2 rounded-lg bg-amber-500/20 text-amber-300 font-bold'
+          : 'w-full text-left px-3 py-2 rounded-lg transition-colors text-slate-300 hover:bg-slate-800 hover:text-white';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    prevBtn.onclick = () => goTo(current - 1);
+    nextBtn.onclick = () => goTo(current + 1);
+    goTo(0);
+
+    document.addEventListener('keydown', e => {
+      if (!document.getElementById('cite-modal').classList.contains('hidden')) {
+        if (e.key === 'Escape') closeCiteModal();
+        return;
+      }
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
+    });
+
+    const drawer = document.getElementById('drawer');
+    const backdrop = document.getElementById('drawer-backdrop');
+    function openDrawer() { drawer.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); }
+    function closeDrawer() { drawer.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+    document.getElementById('menu-btn').onclick = openDrawer;
+    document.getElementById('close-drawer').onclick = closeDrawer;
+    backdrop.onclick = closeDrawer;
+
+    const citeModal = document.getElementById('cite-modal');
+    const citeTitle = document.getElementById('cite-modal-title');
+    const citeBody = document.getElementById('cite-modal-body');
+    function closeCiteModal() { citeModal.classList.add('hidden'); citeModal.classList.remove('flex'); }
+    document.querySelectorAll('.cite-badge').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const noteId = btn.dataset.note;
+        citeTitle.textContent = `芝加哥格式註腳（註 ${noteId}）`;
+        citeBody.innerHTML = notesData[noteId] || '查無對應文獻。';
+        citeModal.classList.remove('hidden');
+        citeModal.classList.add('flex');
+      });
+    });
+    document.getElementById('close-cite-modal').onclick = closeCiteModal;
+    document.getElementById('ok-cite-modal').onclick = closeCiteModal;
+    citeModal.onclick = e => { if (e.target === citeModal) closeCiteModal(); };
+  </script>
+</body>
+</html>
